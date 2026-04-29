@@ -6,6 +6,7 @@
 
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -17,4 +18,29 @@ model User {
   id    Int     @id @default(autoincrement())
   email String  @unique
   name  String?
+}
+
+model Candidate {
+  id             Int               @id @default(autoincrement())
+  firstName      String
+  lastName       String
+  email          String            @unique
+  phone          String
+  address        String
+  education      String
+  workExperience String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  document       CandidateDocument?
+}
+
+model CandidateDocument {
+  id           Int       @id @default(autoincrement())
+  candidateId  Int       @unique
+  originalName String
+  mimeType     String
+  storagePath  String
+  sizeBytes    Int
+  createdAt    DateTime  @default(now())
+  candidate    Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
 }

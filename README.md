@@ -55,6 +55,13 @@ cd backend
 npm run dev 
 ```
 
+Run Prisma migration for candidate data model:
+```sh
+cd backend
+npx prisma migrate dev --name add_candidate
+npm run prisma:generate
+```
+
 5. In a new terminal window, build the frontend server:
 ```
 cd frontend
@@ -67,6 +74,15 @@ npm start
 ```
 
 The backend server will be running at http://localhost:3010, and the frontend will be available at http://localhost:3000.
+
+## Candidate creation flow
+
+- Open the recruiter dashboard in the frontend app.
+- Click the **Add candidate** button.
+- Complete required fields: first name, last name, email, phone, address, education, and work experience.
+- Upload CV in PDF or DOCX format.
+- Submit the form to create candidate data and CV metadata in PostgreSQL through Prisma.
+- Review success/error messages shown in the UI.
 
 ## Docker y PostgreSQL
 
@@ -151,6 +167,13 @@ cd backend
 npm run dev 
 ```
 
+Ejecuta la migracion de Prisma para el modelo de candidatos:
+```sh
+cd backend
+npx prisma migrate dev --name add_candidate
+npm run prisma:generate
+```
+
 5. En una nueva ventana de terminal, construye el servidor frontend:
 ```
 cd frontend
@@ -163,6 +186,15 @@ npm start
 ```
 
 El servidor backend estará corriendo en http://localhost:3010 y el frontend estará disponible en http://localhost:3000.
+
+## Flujo de alta de candidatos
+
+- Abre el dashboard de reclutador en la app frontend.
+- Haz clic en el boton **Add candidate**.
+- Completa los campos obligatorios: nombre, apellido, correo, telefono, direccion, educacion y experiencia laboral.
+- Sube el CV en formato PDF o DOCX.
+- Envia el formulario para crear el candidato y guardar metadatos del CV en PostgreSQL usando Prisma.
+- Verifica el mensaje de exito o error mostrado en la interfaz.
 
 ## Docker y PostgreSQL
 
